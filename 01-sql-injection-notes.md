@@ -115,3 +115,21 @@ SQL Injection is a vulnerability where an attacker can interfere with the querie
 *   The number of columns in the `UNION SELECT` query must match the number of columns in the original query.
 *   We use `NULL` because it is compatible with any column data type (Integer, String, etc.).
 *   The `--+` comment syntax is crucial to comment out the rest of the original query and prevent syntax errors.
+
+---
+
+## 🧪 Lab 8: SQL injection UNION attack, finding a column containing text (Practitioner Level)
+**Concept:** Identifying which column in the database accepts string (text) data, so we can use it to output data later.
+
+**1. Determine Columns & Find Text Column:**
+*   We knew from the previous lab that there are 3 columns.
+*   Payloads tested:
+    *   `' UNION SELECT 'abc', NULL, NULL--+` (Error)
+    *   `' UNION SELECT NULL, 'abc', NULL--+` (Success! 'abc' appeared on the screen)
+    *   `' UNION SELECT NULL, NULL, 'abc'--+`
+*   Result: Confirmed that the **2nd column** can display text.
+
+**2. Solve the Lab:**
+*   The lab provided a random string (e.g., 'XyZ123') to retrieve.
+*   Payload: `' UNION SELECT NULL, 'XyZ123', NULL--+`
+*   Result: The string appeared, solving the lab.
