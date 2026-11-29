@@ -77,6 +77,7 @@ SQL Injection is a vulnerability where an attacker can interfere with the querie
 **1. Determine Columns:**
 *   Used `ORDER BY 1--` and `ORDER BY 2--` (Error at 3 means 2 columns).
 
+
 **2. Find Text Column:**
 *   Payload: `' UNION SELECT 'abc', NULL FROM dual--+`
 *   Result: Confirmed the 2nd column allows string data. Note the use of the `dual` table, which is mandatory for Oracle.
@@ -92,3 +93,25 @@ SQL Injection is a vulnerability where an attacker can interfere with the querie
 **5. Extract Data & Login:**
 *   Payload: `' UNION SELECT NULL, PASSWORD_JMTPTH FROM USERS_LBGPJP--+`
 *   Result: Extracted all passwords (the first one belongs to the administrator). Logged in as `administrator` to solve the lab.
+
+---
+
+## 🧪 Lab 7: SQL injection UNION attack, determining the number of columns returned by the query (Practitioner Level)
+**Concept:** Using the `UNION SELECT` statement with `NULL` values to figure out exactly how many columns the original database query is returning.
+
+**1. Finding the Injection Point:**
+*   Added a single quote (`'`) to the category parameter (e.g., `Tech gifts'`) to confirm SQL injection and trigger an error.
+
+**2. Determining the Number of Columns:**
+*   Instead of `ORDER BY`, we used `UNION SELECT` with `NULL` values. `NULL` can match any data type, making it the perfect placeholder.
+*   Payload tested: `' UNION SELECT NULL--+` (Error)
+*   Payload tested: `' UNION SELECT NULL, NULL--+` (Error)
+*   Payload tested: `' UNION SELECT NULL, NULL, NULL--+` (Success)
+
+**Result:**
+*   The error disappeared when using three `NULL` values, confirming that the original query returns exactly **3 columns**. The lab was solved.
+
+**Key Takeaway:**
+*   The number of columns in the `UNION SELECT` query must match the number of columns in the original query.
+*   We use `NULL` because it is compatible with any column data type (Integer, String, etc.).
+*   The `--+` comment syntax is crucial to comment out the rest of the original query and prevent syntax errors.
