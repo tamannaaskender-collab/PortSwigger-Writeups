@@ -217,3 +217,19 @@ SQL Injection is a vulnerability where an attacker can interfere with the querie
 *   Payload: `TrackingId=xyz'||(SELECT CASE WHEN (SUBSTR(password,§1§,1)='§a§') THEN TO_CHAR(1/0) ELSE '' END FROM users WHERE username='administrator')||'`
 *   Used Burp Intruder (Cluster Bomb) with Payload 1 (1-20) and Payload 2 (a-z0-9).
 *   Filtered by Status Code 500 to identify the correct characters.
+
+
+## 🧪 Lab 13: Visible error-based SQL injection (Practitioner Level)
+**Concept:** Extracting data by forcing the database to throw an error that includes the data in the error message. This lab uses PostgreSQL.
+
+**1. Confirm Vulnerability:**
+*   Injected `'` into the `TrackingId` cookie. The server returned a verbose SQL error message, confirming visible error-based SQLi.
+
+**2. Extracting Data via Cast Error:**
+*   Payload: `' AND 1=CAST((SELECT password FROM users LIMIT 1) AS int)--`
+*   *Note on Character Limit:* Initially, the payload was truncated because the cookie had a character limit. By deleting the original `TrackingId` value and starting directly with the `'`, we freed up space.
+*   Result: The error message displayed: `invalid input syntax for type integer: "administrator_password"`.
+
+**Key Takeaway:** 
+*   When exploiting error-based SQLi, if the payload gets truncated, check the cookie/header character limit and remove unnecessary characters.
+*   `CAST()` is used in PostgreSQL to force type conversion errors that leak data.
