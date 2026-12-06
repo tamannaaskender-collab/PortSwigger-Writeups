@@ -1,0 +1,10 @@
+# Cross-Site Scripting (XSS) Notes
+
+## 🧪 Lab 1: Reflected XSS into HTML context with nothing encoded
+
+**Concept:** Injecting a malicious JavaScript payload into a URL parameter that is directly reflected back into the HTML response without any sanitization.
+
+**Payload Used:**
+`<script>alert(1)</script>`
+
+**Result:**
