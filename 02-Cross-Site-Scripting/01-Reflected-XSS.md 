@@ -54,3 +54,32 @@ Real-World Impact (Why it's dangerous):
 · Unlike Reflected XSS, a victim doesn't need to click a malicious link. They just need to visit the infected page.
 · Attackers often use fetch() or XMLHttpRequest to silently steal document.cookie (Session Hijacking) in the background.
 · Attackers can bypass basic filters using obfuscation (e.g., Base64 encoding) or obfuscating keywords.
+
+# Cross-Site Scripting (XSS)
+
+## 🧪 Lab 3: DOM XSS in document.write sink using source location.search
+
+**Concept:** 
+DOM-based XSS occurs when the vulnerability exists entirely in the client-side code (JavaScript) rather than the server-side. In this lab, the website uses the JavaScript function `document.write` to write data from the URL (`location.search`) directly into the HTML page without sanitization.
+
+**Methodology:**
+1.  Entered a test string in the search box and observed it was reflected in the URL and on the page.
+2.  Analyzed the page source to understand how the input was being handled. Found that the input was being written inside an HTML attribute (likely inside an `<img>` tag).
+3.  Crafted a payload to break out of the existing HTML context and inject a new tag.
+
+**Payload Used:**
+```html
+"><svg onload=alert(1)>
+
+Explanation:
+
+· The "> part closes the existing HTML tag/attribute and breaks out of the context.
+· <svg onload=alert(1)> is used because SVG tags execute the onload event handler immediately when the image loads. Other payloads like <img src=x onerror=alert(1)> also work here.
+
+Result:
+The payload was executed by the browser, displaying the alert box and solving the lab.
+
+Key Takeaway:
+
+· DOM XSS is dangerous because the server never sees the payload; the attack is executed entirely within the victim's browser.
+· Sinks like document.write, innerHTML, and eval are common places to look for DOM XSS.
