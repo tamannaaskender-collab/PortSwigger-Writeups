@@ -26,3 +26,20 @@ Key Takeaway:
 
 · Always test if input is reflected in the response.
 · The <script> tag is used to define client-side JavaScript. When reflected unsafely, the browser executes it as code rather than displaying it as text.
+
+
+# Cross-Site Scripting (XSS)
+
+## 🧪 Lab 2: Stored XSS into HTML context with nothing encoded
+
+**Concept:** 
+Stored XSS (also known as Persistent XSS) occurs when an application receives data from an untrusted source and includes that data within its later HTTP responses in an unsafe way. The malicious script is stored in the website's database (e.g., in a comment section) and executed every time a user visits the page.
+
+**Methodology:**
+1.  Navigated to the comment section of the blog.
+2.  Submitted a test comment with the payload in the comment field.
+3.  The server stored the payload in the database without sanitization.
+
+**Payload Used:**
+```html
+<script>alert(1)</script>
