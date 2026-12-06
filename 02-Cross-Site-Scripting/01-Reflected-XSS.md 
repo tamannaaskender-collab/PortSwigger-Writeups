@@ -43,3 +43,14 @@ Stored XSS (also known as Persistent XSS) occurs when an application receives da
 **Payload Used:**
 ```html
 <script>alert(1)</script>
+
+Result:
+
+· The lab was marked as Solved immediately after submission.
+· Refreshing the page or returning to the blog post triggered the alert box, proving the payload was stored and executed.
+
+Real-World Impact (Why it's dangerous):
+
+· Unlike Reflected XSS, a victim doesn't need to click a malicious link. They just need to visit the infected page.
+· Attackers often use fetch() or XMLHttpRequest to silently steal document.cookie (Session Hijacking) in the background.
+· Attackers can bypass basic filters using obfuscation (e.g., Base64 encoding) or obfuscating keywords.
