@@ -1,10 +1,28 @@
-# Cross-Site Scripting (XSS) Notes
+# Cross-Site Scripting (XSS)
 
 ## 🧪 Lab 1: Reflected XSS into HTML context with nothing encoded
 
-**Concept:** Injecting a malicious JavaScript payload into a URL parameter that is directly reflected back into the HTML response without any sanitization.
+**Concept:** 
+Reflected XSS occurs when an application receives data in an HTTP request and includes that data within the immediate response in an unsafe way. In this lab, the search function reflects the user's input directly into the HTML response without any sanitization or encoding.
+
+**Methodology:**
+1.  Located the search functionality on the website.
+2.  Tested with a normal string (e.g., "hello") to see where it reflects in the response.
+3.  Injected a basic JavaScript payload to test for execution.
 
 **Payload Used:**
-`<script>alert(1)</script>`
+```html
+<script>alert(1)</script>
 
-**Result:**
+Alternative Payloads (For Testing):
+
+· <script>alert(document.cookie)</script> (To steal session cookies)
+· <script>alert("Hacked by Tamanna")</script> (To display custom text)
+
+Result:
+The server reflected the payload without encoding it. The browser executed the JavaScript and displayed an alert box, successfully solving the lab.
+
+Key Takeaway:
+
+· Always test if input is reflected in the response.
+· The <script> tag is used to define client-side JavaScript. When reflected unsafely, the browser executes it as code rather than displaying it as text.
