@@ -83,3 +83,27 @@ Key Takeaway:
 
 · DOM XSS is dangerous because the server never sees the payload; the attack is executed entirely within the victim's browser.
 · Sinks like document.write, innerHTML, and eval are common places to look for DOM XSS.
+
+
+## 🧪 Lab 4: DOM XSS in innerHTML sink using source location.search
+
+**Concept:** 
+The browser's `innerHTML` property is used to insert data into a web page. Unlike `document.write`, inserting a `<script>` tag using `innerHTML` will not execute the JavaScript. However, DOM XSS is still possible by using other HTML tags that execute code via event handlers (like `onerror` or `onload`).
+
+**Methodology:**
+1.  Tested the search functionality and observed input reflected in the URL and rendered on the page.
+2.  Attempted `<script>alert(1)</script>` but it did not execute (blocked by `innerHTML` behavior).
+3.  Crafted a payload using an image tag with an error event handler.
+
+**Payload Used:**
+```html
+<img src=x onerror=alert(1)>
+
+Explanation:
+
+· src=x forces the browser to attempt loading a non-existent image.
+· This triggers an onerror event. The browser then executes the JavaScript inside onerror, bypassing the <script> restriction.
+
+Key Takeaway:
+
+· Context matters. If <script> is blocked or doesn't work (due to innerHTML), use alternative HTML tags like <svg onload=...> or <img src=x onerror=...> to execute JavaScript.
