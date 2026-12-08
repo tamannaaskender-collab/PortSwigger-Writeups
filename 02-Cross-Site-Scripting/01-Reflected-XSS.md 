@@ -158,3 +158,27 @@ Explanation:
 
 Result:
 The lab was solved successfully after delivering the exploit to the victim.
+
+
+## 🧪 Lab 7: Reflected XSS into attribute with angle brackets HTML-encoded
+
+**Concept:** 
+The application reflects user input inside an HTML attribute (e.g., `<input value="...">`). The application HTML-encodes angle brackets (`<` and `>`) to prevent tag injection, but fails to encode double quotes (`"`). This allows an attacker to break out of the attribute and inject event handlers.
+
+**Methodology:**
+1.  Submitted a test string in the search box and observed it was reflected inside the `value` attribute of an `<input>` tag.
+2.  Confirmed that `<script>` and `<img>` tags were blocked (HTML-encoded).
+3.  Crafted a payload to break out of the attribute using a double quote and added an event handler.
+
+**Payload Used:**
+```html
+" autofocus onfocus="alert(1)
+
+Explanation:
+
+· The first " closes the value attribute.
+· autofocus automatically focuses the input field when the page loads.
+· onfocus="alert(1)" executes the JavaScript as soon as the input field receives focus.
+
+Result:
+The payload executed successfully, displaying the alert box and solving the lab.
