@@ -238,3 +238,33 @@ The payload executed successfully, displaying the alert box and solving the lab.
 Key Takeaway:
 
 · When injecting into a JavaScript context, focus on breaking out of the string using quotes (' or "). Payloads like '-alert(1)-' or ';alert(1)// are extremely common in this scenario.
+
+## 🧪 Lab 10: DOM XSS in document.write sink using source location.search inside a select element
+
+**Concept:** 
+The application uses the `location.search` (e.g., `storeId` parameter) and `document.write` to insert data into a `<select>` element as an `<option>`. Because the input is not sanitized, we can break out of the `<select>` element and inject a malicious HTML tag.
+
+**Methodology:**
+1.  Found the `storeId` parameter in the URL and observed it reflected inside a `<select>` dropdown menu.
+2.  Attempted to inject `<img>` directly, but it was trapped inside the `<option>` tag.
+3.  Crafted a payload to close the `value` attribute, close the `<option>`, close the `<select>`, and then inject the malicious tag.
+
+**Payload Used:**
+```html
+">< /select><img src=1 onerror=alert(1)>
+
+(Note: In the URL, spaces were encoded as %20)
+
+Explanation:
+
+· "> breaks out of the value attribute and the <option> tag.
+· </select> closes the dropdown menu.
+· <img src=1 onerror=alert(1)> executes the JavaScript when the image fails to load.
+
+Real-World Impact:
+
+· Attackers can hijack user sessions by injecting fetch() payloads, or perform phishing attacks by injecting fake forms directly into the webpage's UI components like dropdowns.
+
+Key Takeaway:
+
+· When injecting into a specific HTML context (like a <select> or a table), always check the surrounding tags. You may need to close them properly (">, </tag>) before your payload can execute.
