@@ -210,3 +210,31 @@ Real-World Impact:
 Key Takeaway:
 
 · Always validate and sanitize URL inputs. Don't allow dangerous protocols like javascript: in href attributes.
+
+
+## 🧪 Lab 9: Reflected XSS into a JavaScript string with angle brackets HTML encoded
+
+**Concept:** 
+The application reflects user input inside a JavaScript string variable (e.g., `var searchTerm = 'YOUR_INPUT';`). Angle brackets (`<` and `>`) are HTML-encoded, preventing tag injection. However, single quotes (`'`) are not encoded, allowing us to break out of the string and execute JavaScript directly.
+
+**Methodology:**
+1.  Entered a test string in the search box and viewed the page source.
+2.  Found the input reflected inside a `<script>` tag: `var searchTerm = 'test';`.
+3.  Crafted a payload to close the string and inject a JavaScript expression.
+
+**Payload Used:**
+```javascript
+'-alert(1)-'
+
+Explanation:
+
+· The first ' closes the string assigned to searchTerm.
+· - acts as a minus operator, allowing alert(1) to be evaluated as an expression.
+· The final -' prevents syntax errors by handling the remaining code.
+
+Result:
+The payload executed successfully, displaying the alert box and solving the lab.
+
+Key Takeaway:
+
+· When injecting into a JavaScript context, focus on breaking out of the string using quotes (' or "). Payloads like '-alert(1)-' or ';alert(1)// are extremely common in this scenario.
