@@ -268,3 +268,32 @@ Real-World Impact:
 Key Takeaway:
 
 · When injecting into a specific HTML context (like a <select> or a table), always check the surrounding tags. You may need to close them properly (">, </tag>) before your payload can execute.
+
+## 🧪 Lab 11: DOM XSS in AngularJS expression with angle brackets and double quotes HTML-encoded
+
+**Concept:** 
+The application uses the AngularJS framework. When AngularJS detects expressions enclosed in double curly braces (`{{ }}`), it evaluates them. Because angle brackets and double quotes are HTML-encoded, traditional XSS payloads (`<script>`) won't work. Instead, we use AngularJS expressions to execute JavaScript, bypassing its sandbox protection.
+
+**Methodology:**
+1.  Noticed the page uses AngularJS (via the `ng-app` directive in the source code).
+2.  Tested with `{{1+2}}` and confirmed it returned `3`, proving the expression was evaluated.
+3.  Crafted a payload to escape the AngularJS sandbox and execute `alert(1)`.
+
+**Payload Used:**
+```text
+{{$on.constructor('alert(1)')()}}
+
+(Alternative payload: {{constructor.constructor('alert(1)')()}})
+
+Explanation:
+
+· $on is an AngularJS object. By accessing its constructor, we reach the base JavaScript Function constructor.
+· We pass 'alert(1)' as a string to the Function constructor, which compiles it into a function, and the final () executes it, bypassing the sandbox.
+
+Real-World Impact:
+
+· AngularJS sandbox escapes allow attackers to execute arbitrary JavaScript in the victim's browser, leading to session hijacking and phishing.
+
+Key Takeaway:
+
+· When angle brackets are blocked, look for other execution contexts, such as template engines (AngularJS, Vue.js) or JavaScript string literals.
