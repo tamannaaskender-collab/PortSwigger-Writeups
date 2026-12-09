@@ -325,3 +325,31 @@ Real-World Impact:
 Key Takeaway:
 
 · When dealing with JSON data, always look for how it is parsed on the client side. Avoid using eval() for parsing; use JSON.parse() instead.
+
+
+## 🧪 Lab 13: Stored DOM XSS
+
+**Concept:** 
+This lab demonstrates a stored DOM vulnerability in the blog comment functionality. The website attempts to prevent XSS by using the JavaScript `replace()` function to HTML-encode angle brackets (`<` and `>`). However, the `replace()` function only replaces the first occurrence of the string. 
+
+**Methodology:**
+1. Submitted a comment to see how it was stored and rendered.
+2. Attempted to inject `<img src=1 onerror=alert(1)>` directly, but it was HTML-encoded.
+3. Realized the website was using a flawed `replace()` function.
+
+**Payload Used:**
+```html
+<><img src=1 onerror=alert(1)>
+
+Explanation:
+
+· The first <> pair is replaced by the flawed replace() function.
+· The subsequent <img> tag is ignored by the filter and executed by the browser.
+· The image fails to load, triggering the onerror event and executing the JavaScript.
+
+Result:
+The lab was solved. This highlights that client-side sanitization using replace() for only the first occurrence is highly vulnerable.
+
+Key Takeaway:
+
+· Never use simple replace() functions for sanitization. Use robust libraries like DOMPurify or ensure all occurrences are encoded.
