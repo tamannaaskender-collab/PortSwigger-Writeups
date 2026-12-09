@@ -297,3 +297,31 @@ Real-World Impact:
 Key Takeaway:
 
 · When angle brackets are blocked, look for other execution contexts, such as template engines (AngularJS, Vue.js) or JavaScript string literals.
+
+## 🧪 Lab 12: Reflected DOM XSS
+
+**Concept:** 
+The application uses an AJAX request to fetch search results from the server. The server returns the data in JSON format. The client-side JavaScript then processes this JSON. However, because the application uses an insecure function (like `eval()`) to parse the JSON, we can inject a payload that breaks out of the JSON string and executes JavaScript.
+
+**Methodology:**
+1.  Searched for a test string and monitored the Network tab in Developer Tools.
+2.  Observed the server returning a JSON response: `{"searchTerm":"test"}`.
+3.  Crafted a payload to escape the JSON string and execute code.
+
+**Payload Used:**
+```javascript
+\"-alert(1)}//
+
+Explanation:
+
+· \" escapes the double quote inside the JSON string, breaking out of it.
+· -alert(1) is evaluated as a JavaScript expression.
+· } // closes the JSON object and comments out the rest of the original code to prevent syntax errors.
+
+Real-World Impact:
+
+· This vulnerability is common in AJAX-heavy applications. Attackers can hijack sessions or perform phishing attacks by injecting scripts that execute when the user interacts with the search feature.
+
+Key Takeaway:
+
+· When dealing with JSON data, always look for how it is parsed on the client side. Avoid using eval() for parsing; use JSON.parse() instead.
