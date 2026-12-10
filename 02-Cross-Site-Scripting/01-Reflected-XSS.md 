@@ -353,3 +353,28 @@ The lab was solved. This highlights that client-side sanitization using replace(
 Key Takeaway:
 
 · Never use simple replace() functions for sanitization. Use robust libraries like DOMPurify or ensure all occurrences are encoded.
+
+
+## 🧪 Lab 14: Reflected XSS into HTML context with most tags and attributes blocked
+
+**Concept:** 
+The application uses a Web Application Firewall (WAF) that blocks most common HTML tags and event attributes. However, the blacklist is incomplete. We need to find a tag and an attribute that are not blocked and can trigger JavaScript automatically.
+
+**Methodology:**
+1.  Tested standard payloads (`<img>`, `<script>`) and confirmed they were blocked.
+2.  Used Burp Intruder to brute-force a list of HTML tags. Found that `<body>` returned a 200 OK response.
+3.  Used Burp Intruder to brute-force event attributes. Found that `onresize` returned a 200 OK response.
+4.  Since `onresize` requires window resizing (which the victim bot doesn't do), we used the Exploit Server to force it.
+
+**Payload Used (in Exploit Server Body):**
+```html
+<iframe src="https://YOUR-LAB-ID.web-security-academy.net/?search=%22%3E%3Cbody%20onresize=print()%3E" onload=this.style.width='100px'>
+
+Explanation:
+
+· The URL payload "><body onresize=print()> breaks out of the search context and injects the body tag.
+· The onload event of the iframe changes its width, which forces the browser to trigger the onresize event inside the iframe, executing print() without user interaction.
+
+Real-World Impact:
+
+· WAFs are often bypassed by finding edge-case tags (like <body>, <details>, <marquee>) or less common event handlers (like onbeforeinput, onanimationstart). Attackers can trigger these automatically without the victim clicking anything.
