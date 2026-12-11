@@ -407,3 +407,27 @@ Explanation:
 Real-World Impact:
 
 · Blacklist filters are easily bypassed by using custom HTML tags or lesser-known tags. Attackers can trigger these events automatically, leading to session hijacking or data theft.
+
+## 🧪 Lab 16: Reflected XSS with some SVG markup allowed
+
+**Concept:** 
+The application uses a blacklist to block standard HTML tags and event handlers. However, it fails to block certain SVG tags (like `<svg>` and `<animatetransform>`) and their associated event handlers (like `onbegin`). Because `onbegin` triggers automatically when an animation starts, it allows us to execute JavaScript without user interaction.
+
+**Methodology:**
+1.  Tested standard payloads and observed they were blocked.
+2.  Used Burp Intruder to brute-force HTML tags. Found that `<svg>`, `<animatetransform>`, `<image>`, and `<title>` returned a 200 OK response.
+3.  Used Burp Intruder again to test event attributes within `<svg><animatetransform>`. Found that `onbegin` returned a 200 OK response.
+4.  Combined the allowed tag and attribute to create the final payload.
+
+**Payload Used:**
+```html
+<svg><animatetransform onbegin=alert(1)>
+
+Explanation:
+
+· The custom SVG tags bypass the blacklist.
+· The onbegin event fires automatically when the browser attempts to start the animation, executing the payload without user interaction.
+
+Real-World Impact:
+
+· WAF blacklists are often bypassed by using less common HTML/SVG tags. Automated event handlers like onbegin make it possible to execute zero-click XSS attacks, leading to immediate session hijacking.
