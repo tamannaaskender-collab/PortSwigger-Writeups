@@ -378,3 +378,32 @@ Explanation:
 Real-World Impact:
 
 · WAFs are often bypassed by finding edge-case tags (like <body>, <details>, <marquee>) or less common event handlers (like onbeforeinput, onanimationstart). Attackers can trigger these automatically without the victim clicking anything.
+
+## 🧪 Lab 15: Reflected XSS into HTML context with all tags blocked except custom ones
+
+**Concept:** 
+The application blocks all standard HTML tags using a blacklist. However, it fails to block custom HTML tags (tags with names that aren't standard HTML, like `<xss>`). We can use a custom tag with a focus event (`onfocus`) and the `tabindex` attribute to automatically execute JavaScript without user interaction.
+
+**Methodology:**
+1.  Tested standard tags and confirmed they were blocked.
+2.  Crafted a payload using a custom `<xss>` tag with an auto-focus trigger.
+3.  Since the victim bot won't click anything, we used the Exploit Server with an `<iframe>` to load the payload automatically.
+
+**Payload Used (in the search box):**
+```html
+<xss id=x tabindex=1 onfocus=alert(document.cookie)>
+
+Payload Used (in Exploit Server Body):
+<script>
+    location = 'https://YOUR-LAB-ID.web-security-academy.net/?search=%3Cxss+id%3Dx+onfocus%3Dalert%28document.cookie%29%2Btabindex%3D1%3E';
+</script>
+
+Explanation:
+
+· tabindex=1 forces the browser to focus on the custom tag when the page loads.
+· onfocus then triggers the JavaScript automatically.
+· The Exploit Server redirects the victim's browser to the vulnerable URL, triggering the XSS without any user interaction.
+
+Real-World Impact:
+
+· Blacklist filters are easily bypassed by using custom HTML tags or lesser-known tags. Attackers can trigger these events automatically, leading to session hijacking or data theft.
