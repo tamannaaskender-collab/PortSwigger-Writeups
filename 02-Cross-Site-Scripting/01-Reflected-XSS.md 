@@ -431,3 +431,27 @@ Explanation:
 Real-World Impact:
 
 · WAF blacklists are often bypassed by using less common HTML/SVG tags. Automated event handlers like onbegin make it possible to execute zero-click XSS attacks, leading to immediate session hijacking.
+
+## 🧪 Lab 17: Reflected XSS in canonical link tag
+
+**Concept:** 
+The application reflects user input inside the `href` attribute of a `<link rel="canonical">` tag within the `<head>` section. Because tags like `<script>` or `<img>` do not render in the `<head>`, we must break out of the attribute and use the `accesskey` attribute to trigger an event (like `onclick`) via a keyboard shortcut.
+
+**Methodology:**
+1.  Observed the reflected input inside the canonical link tag's `href` attribute.
+2.  Attempted standard payloads, but they didn't work inside the `<head>`.
+3.  Crafted a payload to break out of the `href` attribute and inject `accesskey` and `onclick`.
+
+**Payload Used:**
+```html
+'accesskey='X' onclick='alert(1)
+
+Explanation:
+
+· The single quote ' breaks out of the href attribute.
+· accesskey='X' allows the user to trigger the link using a keyboard shortcut (Alt+X).
+· onclick='alert(1)' executes the payload when the shortcut is pressed.
+
+Real-World Impact:
+
+· Attackers can abuse accesskey to trick users into executing malicious scripts via keyboard shortcuts. It can also be used for SEO poisoning by altering the canonical link.
