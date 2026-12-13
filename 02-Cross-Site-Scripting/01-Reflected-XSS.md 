@@ -455,3 +455,26 @@ Explanation:
 Real-World Impact:
 
 · Attackers can abuse accesskey to trick users into executing malicious scripts via keyboard shortcuts. It can also be used for SEO poisoning by altering the canonical link.
+
+## 🧪 Lab 18: Reflected XSS into a JavaScript string with single quote and backslash escaped
+
+**Concept:** 
+The application reflects user input inside a JavaScript string (`var searchTerm = 'YOUR_INPUT';`). It attempts to prevent XSS by escaping both single quotes (`'`) and backslashes (`\`). Because we cannot break out of the string using quotes, we must break out of the surrounding `<script>` tag instead.
+
+**Methodology:**
+1.  Tested standard payloads and confirmed that quotes and backslashes were being escaped.
+2.  Tried injecting `<img>` and `<svg>` but they were blocked by a filter.
+3.  Realized that since we are inside a `<script>` block, we can close the block manually.
+
+**Payload Used:**
+```html
+</script><script>alert(1)</script>
+
+Explanation:
+
+· The first </script> closes the existing script tag.
+· The subsequent <script>alert(1)</script> creates a new script block, executing the payload.
+
+Real-World Impact:
+
+· Escaping quotes and backslashes is not enough if the surrounding HTML tags are not properly sanitized. Attackers can break out of the script tag to execute code.
